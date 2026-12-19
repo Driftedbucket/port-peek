@@ -32,6 +32,7 @@ function protection(group, proc, selfPids) {
   if (selfPids.has(proc.pid)) return 'This is port-peek itself.';
   if (group === 'system' || proc.pid <= 4) return 'Part of the operating system. Killing it could crash your computer.';
   if (isDocker(proc.name)) return 'Docker holds this port for a container. Stop the container instead.';
+  if (baseName(proc.name) === 'wslrelay') return 'A program inside WSL holds this port. Stop it there.';
   return null;
 }
 

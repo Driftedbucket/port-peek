@@ -38,6 +38,6 @@ function friendlyName(name) {
   return KNOWN[baseName(name)] || (name || 'Unknown process').replace(/\.exe$/i, '');
 }
 
-const isDocker = (name) => /^(com\.docker\.|dockerd$|docker-proxy$|wslrelay$|vpnkit)/.test(baseName(name));
+const isDocker = (name) => /^(com\.docker\.|dockerd$|docker-proxy$|vpnkit)/.test(baseName(name));
 
 module.exports = { groupOf, friendlyName, baseName, isDocker };

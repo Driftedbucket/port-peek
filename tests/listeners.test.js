@@ -52,6 +52,10 @@ test('a socket whose owner exited is traced to the children that inherited it', 
   assert.deepEqual(entry.targets.map((t) => t.pid), [100, 101]);
 });
 
+test('WSL ports point you to WSL', () => {
+  assert.match(build([{ port: 3000, pid: 10, address: '::1' }], [proc(10, 1, 'wslrelay.exe')])[0].protected, /inside WSL/);
+});
+
 test('system processes, Docker and port-peek itself are protected', () => {
   const out = build(
     [1, 2, 3, 4].map((i) => ({ port: i, pid: i * 10, address: '::' })),
