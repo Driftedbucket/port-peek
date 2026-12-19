@@ -1,0 +1,58 @@
+/* Layers, back to front: scene, fleet, front wave, list, masthead. The fleet layer is as tall as
+   the window, so a killed ship can sink from the harbour down behind the list. */
+.scene, .fleet, .surf { position: absolute; left: 0; right: 0; pointer-events: none; overflow: hidden; }
+.scene { top: 0; height: var(--top); background: linear-gradient(#2c2a4a 8%, #5d4a7d 42%, #c46d7f 72%, #f2b27a 96%); }
+.fleet { top: 0; bottom: 0; z-index: 1; }
+.surf { top: calc(var(--top) - 24px); height: 40px; z-index: 2; opacity: .86; }
+
+.sun { position: absolute; left: 46%; bottom: -6px; width: 96px; height: 96px; border-radius: 50%; background: #ffdca3; }
+.shore { position: absolute; left: 0; right: 0; bottom: 14px; height: 118px; background: url("scenery/shore.svg") 50% 100% / auto 100% repeat-x; }
+.wave { position: absolute; left: 0; bottom: 0; height: 40px; will-change: transform; }
+.wave.back { width: calc(100% + 200px); bottom: -8px; background: url("scenery/wave-back.svg") repeat-x; animation: drift 14s linear infinite; --period: -200px; }
+.wave.front { width: calc(100% + 240px); background: url("scenery/wave-front.svg") repeat-x; animation: drift 9s linear infinite; --period: -240px; }
+@keyframes drift { to { transform: translateX(var(--period)); } }
+
+.lighthouse { position: absolute; right: 22px; bottom: 4px; width: 152px; height: 170px; background: url("scenery/lighthouse.svg") center / contain no-repeat; }
+/* Two flat beams squeezed and flipped sideways look like one lamp turning round. */
+.beam {
+  position: absolute;
+  right: 98px;
+  bottom: 106px;
+  width: 620px;
+  height: 64px;
+  transform-origin: 100% 50%;
+  background: linear-gradient(to left, rgb(255 231 181 / .75), rgb(255 231 181 / 0));
+  clip-path: polygon(100% 46%, 100% 54%, 0 100%, 0 0);
+  animation: sweep 11s ease-in-out infinite;
+}
+.beam.far { animation-delay: -5.5s; }
+@keyframes sweep {
+  0%, 100% { transform: scaleX(0); opacity: 0; }
+  12% { opacity: .3; }
+  25% { transform: scaleX(1); opacity: 1; }
+  38% { opacity: .3; }
+  50% { transform: scaleX(0); opacity: 0; }
+  75% { transform: scaleX(-1); opacity: .7; }
+}
+
+.ship { position: absolute; left: 0; top: 0; width: 120px; height: 100px; pointer-events: auto; cursor: pointer; transform-origin: 50% 88%; transition: transform 2.4s cubic-bezier(.22, .8, .3, 1); }
+.ship.leaving { pointer-events: none; transition: transform 4s cubic-bezier(.5, 0, .8, .6); }
+.ship.sinking { pointer-events: none; }
+.ship text { font: 600 21px "Barlow Condensed", sans-serif; }
+.ship svg { display: block; overflow: visible; }
+.bob { animation: bob var(--pace, 4s) ease-in-out infinite alternate; transform-origin: 50% 90%; }
+@keyframes bob {
+  from { transform: translateY(-2px) rotate(-1.8deg); }
+  to { transform: translateY(3px) rotate(1.6deg); }
+}
+/* Pointing at a row lights a lantern behind its ship. */
+.ship::before { content: ""; position: absolute; inset: -14px -10px 6px; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 226 163 / .95), rgb(255 226 163 / 0)); opacity: 0; transition: opacity .25s; }
+.ship.hailed::before { opacity: 1; }
+
+.bubble { position: absolute; border: 1.5px solid rgb(228 244 239 / .75); border-radius: 50%; }
+.ring { position: absolute; width: 130px; height: 22px; border: 2px solid rgb(228 244 239 / .8); border-radius: 50%; }
+
+/* One-off moves (arriving, leaving, sinking) still play while the water rests. */
+.resting :is(.wave, .beam, .bob) { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) { .beam { display: none; } }

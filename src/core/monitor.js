@@ -9,12 +9,12 @@ function createMonitor({ scanner, findProject, onUpdate, onComeback = () => {}, 
   let timer = null;
   let running = false;
   let lastSent = null;
-  let latest = { listeners: [], limited: false, error: null };
+  let latest = { ready: false, listeners: [], limited: false, error: null }; // ready: a scan has ended
   const killed = new Map(); // port -> { at, title }
 
   async function list() {
     const scan = await scanner.scan();
-    latest = { listeners: buildListeners(scan, { findProject, selfPids }), limited: Boolean(scan.limited), error: null };
+    latest = { ready: true, listeners: buildListeners(scan, { findProject, selfPids }), limited: Boolean(scan.limited), error: null };
     return latest.listeners;
   }
 
@@ -43,7 +43,7 @@ function createMonitor({ scanner, findProject, onUpdate, onComeback = () => {}, 
     try {
       await list();
     } catch (err) {
-      latest = { ...latest, error: err.message };
+      latest = { ...latest, ready: true, error: err.message };
     }
     publish();
     checkComebacks();

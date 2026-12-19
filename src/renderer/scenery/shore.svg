@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 150" width="1600" height="150">
+  <path d="M0 150V96l90-22 130 30 160-46 150 52 190-24 170 34 210-40 180 30 180-44 140 36v48z" fill="#a35f80"/>
+  <!-- Gantry cranes of the container terminal -->
+  <g fill="none" stroke="#6b4a7c" stroke-width="5">
+    <path d="M150 150V66M196 150V66M150 100h46M120 66h150M173 66V36M173 38l-50 28M173 38l92 28"/>
+    <path d="M330 150V72M372 150V72M330 106h42M302 72h136M351 72V44M351 46l-46 26M351 46l82 26"/>
+    <path d="M1010 150V76M1050 150V76M1010 108h40M924 76h150M1030 76V48M1030 50l-100 26M1030 50l42 26"/>
+  </g>
+  <path d="M0 150v-20h110v-12h60v12h130v-16h80v16h260v8h280v-14h90v14h210v-10h120v10h260v12z" fill="#6b4a7c"/>
+</svg>

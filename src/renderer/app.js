@@ -6,22 +6,45 @@
   const search = $('search');
 
   let state = null;
+  const killed = new Set(); // ids whose ships should sink rather than sail away
 
   const list = window.createList($('groups'), {
     platform: () => (state ? state.platform : 'win32'),
     onKill: (entry) => kill(entry),
     onOpen: (entry) => api.openInBrowser(entry.id),
     onFolder: (entry) => api.openFolder(entry.id),
-    onHover() {},
-    paint() {},
+    onHover: hail,
+    paint(node, entry) {
+      const { hull, ink } = window.ships.look(entry);
+      node.style.setProperty('--hull', hull);
+      node.style.setProperty('--hull-ink', ink);
+    },
   });
+  const harbour = window.createHarbour($('fleet'), {
+    onHover: hail,
+    onPick(id) { search.value = ''; render(); list.show(id); },
+  });
+
+  // Pointing at a row or a ship lights up both. Things move under the pointer, so the last one is
+  // always cleared rather than trusting every "leave" to arrive.
+  let hailed = null;
+  function hail(id, on) {
+    if (hailed !== null) for (const part of [list, harbour]) part.hail(hailed, false);
+    hailed = on ? id : null;
+    if (on) for (const part of [list, harbour]) part.hail(id, true);
+  }
 
   async function kill(entry, method = 'kill') {
     list.setBusy(entry.id, true);
+    killed.add(entry.id);
+    harbour.shake(entry.id);
     const result = await api[method](entry.id);
     list.setBusy(entry.id, false);
     if (result.ok) window.toast({ title: `Port ${entry.port} is free`, text: result.message || `Killed ${entry.title}.` });
-    else window.toast({ title: `Could not free port ${entry.port}`, text: result.message, bad: true });
+    else {
+      killed.delete(entry.id);
+      window.toast({ title: `Could not free port ${entry.port}`, text: result.message, bad: true });
+    }
   }
 
   function render() {
@@ -57,7 +80,13 @@
     }
   });
 
-  api.onState((next) => { state = next; render(); });
+  function update(next) {
+    state = next;
+    render();
+    harbour.sync(state.listeners, killed);
+  }
+
+  api.onState(update);
   api.onComeback((entry) => {
     const { launcher } = entry;
     window.toast({
@@ -67,6 +96,12 @@
       action: launcher && { label: `Stop ${launcher.name} too`, run: () => kill(entry, 'killLauncher') },
     });
   });
-  api.getState().then((first) => { state ??= first; render(); });
+  api.getState().then((first) => { if (!state && first.ready) update(first); });
+  addEventListener('resize', harbour.layout);
+
+  // Endless waves keep the GPU awake. Let the water settle once you have worked elsewhere a while.
+  let rest;
+  addEventListener('blur', () => { rest = setTimeout(() => document.body.classList.add('resting'), 20_000); });
+  addEventListener('focus', () => { clearTimeout(rest); document.body.classList.remove('resting'); });
   setInterval(() => { if (!document.hidden) list.tick(); }, 30_000);
 })();
