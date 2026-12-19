@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" role="img" aria-label="port-peek logo: a ghost peeking out of a ship's porthole">
+  <title>port-peek</title>
+  <defs>
+    <clipPath id="glass"><circle cx="32" cy="32" r="20.5"/></clipPath>
+  </defs>
+  <!-- Porthole rim -->
+  <circle cx="32" cy="32" r="30" fill="#f0b95b" stroke="#2c2a4a" stroke-width="2.4"/>
+  <circle cx="32" cy="32" r="21.5" fill="#2c2a4a"/>
+  <g clip-path="url(#glass)">
+    <rect width="64" height="64" fill="#e8846f"/>
+    <path d="M0 0h64v25H0z" fill="#6a5a92"/>
+    <!-- The same ghost that peeks over the terminal in agent-peek -->
+    <g transform="rotate(-8 32 34)">
+      <path d="M18 56V31a14 14 0 0 1 28 0v25z" fill="#f3efff" stroke="#2c2a4a" stroke-width="2.2"/>
+      <ellipse cx="27" cy="31" rx="2.5" ry="3.4" fill="#2c2a4a"/>
+      <ellipse cx="37.5" cy="31" rx="2.5" ry="3.4" fill="#2c2a4a"/>
+      <circle cx="27.9" cy="29.7" r="1" fill="#fff"/>
+      <circle cx="38.4" cy="29.7" r="1" fill="#fff"/>
+      <ellipse cx="23" cy="36.4" rx="2.3" ry="1.4" fill="#ff9ec7"/>
+      <ellipse cx="41.5" cy="36.4" rx="2.3" ry="1.4" fill="#ff9ec7"/>
+    </g>
+    <path d="M8 46q4-4.5 8 0t8 0 8 0 8 0 8 0 8 0v12H8z" fill="#1f7a80"/>
+  </g>
+  <circle cx="32" cy="32" r="21.5" fill="none" stroke="#2c2a4a" stroke-width="2.4"/>
+  <!-- Bolts -->
+  <g fill="#2c2a4a">
+    <circle cx="32" cy="6.2" r="1.9"/><circle cx="32" cy="57.8" r="1.9"/>
+    <circle cx="6.2" cy="32" r="1.9"/><circle cx="57.8" cy="32" r="1.9"/>
+    <circle cx="13.8" cy="13.8" r="1.9"/><circle cx="50.2" cy="13.8" r="1.9"/>
+    <circle cx="13.8" cy="50.2" r="1.9"/><circle cx="50.2" cy="50.2" r="1.9"/>
+  </g>
+</svg>
