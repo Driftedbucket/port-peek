@@ -181,7 +181,7 @@
         setText(head, `${groupTitle(group, platform())} (${searching ? shown : all.length})`);
         section.hidden = searching ? !shown : !all.length && group !== 'dev';
         toggle(group, searching || userOpen, false);
-        empty.hidden = all.length > 0 || body.childElementCount > 0;
+        empty.hidden = all.length > 0;
       }
       setText(groups.dev.empty, 'Start a dev server in any folder and it shows up here within two seconds.');
       if (!loaded) container.parentElement.scrollTop = 0; // the browser keeps its place while rows stream in

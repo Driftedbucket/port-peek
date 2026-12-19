@@ -94,12 +94,13 @@ function buildIco(images) {
 
 async function main(render) {
   const svg = fs.readFileSync(path.join(assets, 'logo.svg'), 'utf8');
-  const out = await render(svg, [...new Set([...ICO_SIZES, 32, 64])]);
+  const out = await render(svg, [...new Set([...ICO_SIZES, 32, 64, 512])]);
   const write = (name, buf) => {
     fs.writeFileSync(path.join(assets, name), buf);
     console.log(`wrote assets/${name} (${buf.length} bytes)`);
   };
   write('icon.png', out[256]);
+  write('icon-512.png', out[512]); // macOS and Linux installers
   write('tray.png', out[32]);
   write('tray@2x.png', out[64]);
   write('icon.ico', buildIco(ICO_SIZES.map((size) => ({ size, png: out[size] }))));
