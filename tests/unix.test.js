@@ -26,3 +26,7 @@ test('parsePs reads start time and the whole command', () => {
 test('parseComm keeps paths with spaces whole', () => {
   assert.equal(parseComm(' 7 /Applications/My App.app/Contents/MacOS/My App\n').get(7), '/Applications/My App.app/Contents/MacOS/My App');
 });
+
+test('parseLsofCwd decodes escaped non-ASCII letters', () => {
+  assert.equal(parseLsofCwd('p10\nfcwd\nn/home/me/caf\\xc3\\xa9 shop\n').get(10), '/home/me/café shop');
+});
