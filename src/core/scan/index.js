@@ -9,6 +9,7 @@ function createScanner({ platform = process.platform, helper, fallback = scanFal
 
   const primary = helper || createWindowsScanner();
   let failures = 0;
+  let stopped = false;
   return {
     async scan() {
       // Three failures in a row means PowerShell is not going to work here: stop trying.
@@ -18,12 +19,16 @@ function createScanner({ platform = process.platform, helper, fallback = scanFal
         failures = 0;
         return result;
       } catch (err) {
+        if (stopped) throw err;
         failures++;
         console.error('port-peek: scan helper failed, using netstat:', err.message);
         return fallback();
       }
     },
-    stop: () => primary.stop(),
+    stop() {
+      stopped = true;
+      primary.stop();
+    },
   };
 }
 
