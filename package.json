@@ -1,0 +1,20 @@
+{
+  "name": "port-peek",
+  "productName": "port-peek",
+  "version": "0.1.0",
+  "description": "See what is listening on every port, which project it belongs to, and kill it.",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "demo": "electron . --demo",
+    "test": "node --test \"tests/**/*.test.js\""
+  },
+  "license": "MIT",
+  "private": true,
+  "author": "Driftedbucket",
+  "repository": "github:Driftedbucket/port-peek",
+  "devDependencies": {
+    "electron": "^45.8.1",
+    "electron-builder": "^26.18.0"
+  }
+}
