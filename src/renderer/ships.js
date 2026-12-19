@@ -10,7 +10,7 @@
     { hull: '#4f66b8', ink: '#ffffff' },
     { hull: '#a24d7a', ink: '#ffffff' },
     { hull: '#ece3cf', ink: '#2c2a4a' },
-    { hull: '#2f4560', ink: '#ffffff' },
+    { hull: '#47648a', ink: '#ffffff' },
   ];
   const APP_PAINT = { hull: '#667f8c', ink: '#ffffff' };
   const KINDS = ['trawler', 'sailboat', 'tug', 'cargo', 'ferry'];
@@ -57,7 +57,7 @@
       <path d="M3 58q5 4 12 4h98l-7 27q-2 7-10 7H30q-10 0-14-9z" fill="${hull}"/>
       <path d="M3 58q5 4 12 4h98l-1 4H11q-4-2-8-8z" fill="#fff" fill-opacity=".35"/>
       <path d="M17 89h89q-2 7-10 7H30q-9 0-13-7z" fill="#000" fill-opacity=".28"/>
-      <text x="61" y="84" text-anchor="middle" font-size="21" fill="${ink}">${Number(entry.port)}</text></svg>`;
+      <text x="61" y="82" text-anchor="middle" font-size="21" fill="${ink}">${Number(entry.port)}</text></svg>`;
   }
 
   const api = { look, draw, KINDS };
