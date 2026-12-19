@@ -10,6 +10,7 @@
 - **Kill is forceful on Windows.** Console programs there cannot be asked to stop from outside, so `taskkill /T /F` it is. macOS and Linux get SIGTERM, then SIGKILL after two seconds.
 - **Only known launchers are offered** when a server comes back. Walking further up would reach your terminal or editor.
 - **Docker is protected.** The process holding a container's port is Docker's own proxy. Killing it would hit every container.
+- **The water rests.** Measured live on an 8-thread laptop, the moving harbour costs 20 to 29% of one core, mostly GPU process. After 20 seconds without focus the endless motion pauses and that drops to about 1%.
 
 ## Known gaps
 
