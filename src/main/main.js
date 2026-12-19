@@ -8,6 +8,7 @@ const ROOT = path.join(__dirname, '..', '..');
 const ICON = path.join(ROOT, 'assets', process.platform === 'win32' ? 'icon.ico' : 'icon.png');
 const APP_ID = 'com.portpeek.app'; // must match build.appId
 const DEMO = process.argv.includes('--demo');
+const SHOT = process.argv.find((a) => a.startsWith('--screenshot='));
 const OPEN_MS = 2000;
 const TRAY_MS = 15_000;
 
@@ -134,8 +135,7 @@ function createWindow() {
   });
   monitor.setInterval(OPEN_MS);
 
-  const shot = process.argv.find((a) => a.startsWith('--screenshot='));
-  if (shot) scheduleScreenshot(path.resolve(shot.slice('--screenshot='.length)));
+  if (SHOT) scheduleScreenshot(path.resolve(SHOT.slice('--screenshot='.length)));
 }
 
 // Dev aid for README images and smoke tests: captures the window after a while, then quits.
@@ -153,6 +153,9 @@ function scheduleScreenshot(file) {
 }
 
 if (process.platform === 'win32') app.setAppUserModelId(APP_ID);
+
+// Windows stops painting covered windows, and a capture would then wait forever.
+if (SHOT) app.commandLine.appendSwitch('disable-features', 'CalculateNativeWinOcclusion');
 
 const primary = app.requestSingleInstanceLock();
 if (!primary) app.quit();
